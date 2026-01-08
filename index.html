@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-box">
+    <h2>Login</h2>
+
+    <input type="email" id="username" placeholder="Email ID" required>
+    <input type="password" id="password" placeholder="Password" required>
+
+    <div class="captcha-box">
+        <img id="captchaImage" alt="CAPTCHA">
+    </div>
+
+    <input type="text" id="captchaInput" placeholder="Enter CAPTCHA">
+
+    <button onclick="login()">Login</button>
+
+    <p id="message"></p>
+</div>
+<!-- Equation Dialog -->
+<div class="dialog hidden" id="equationDialog">
+    <h2>Solve the Equation</h2>
+    <p id="equationText"></p>
+
+    <input type="text" id="binaryAnswer" placeholder="Answer in binary (bits)">
+    <button onclick="checkEquation()">Submit</button>
+
+    <p id="equationMsg"></p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
