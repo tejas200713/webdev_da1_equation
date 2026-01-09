@@ -51,12 +51,20 @@ function failed(email) {
     attempts++;
     loadCaptcha();
 
+    const msg = document.getElementById("message");
+    const mailBtn = document.getElementById("mailBtn");
+
     if (attempts >= 3) {
-        window.location.href =
-            `mailto:${email}?subject=Security Alert&body=Multiple failed login attempts detected`;
+        blockedEmail = email;
+
+        msg.textContent =
+            "Multiple failed attempts detected. Click below to send security alert.";
+
+        mailBtn.style.display = "block";
+        return;
     }
 
-    document.getElementById("message").textContent =
+    msg.textContent =
         `Invalid credentials or CAPTCHA. Attempts left: ${3 - attempts}`;
 }
 
@@ -100,4 +108,13 @@ function checkAnimal() {
         msg.style.color = "red";
     }
 
+}
+function sendSecurityMail() {
+    const subject = encodeURIComponent("Security Alert");
+    const body = encodeURIComponent(
+        "Alert: Multiple failed login attempts detected on your account."
+    );
+
+    window.location.href =
+        `mailto:${blockedEmail}?subject=${subject}&body=${body}`;
 }
