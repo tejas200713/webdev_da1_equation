@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Login Page</title>
+    <title>Three layer security system</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,15 +23,20 @@
 
     <p id="message"></p>
 </div>
-<!-- Equation Dialog -->
-<div class="dialog hidden" id="equationDialog">
-    <h2>Solve the Equation</h2>
-    <p id="equationText"></p>
 
-    <input type="text" id="binaryAnswer" placeholder="Answer in binary (bits)">
-    <button onclick="checkEquation()">Submit</button>
+<!-- Animal Sound Verification Dialog -->
+<div class="dialog hidden" id="animalDialog">
+    <h2>Sound Verification</h2>
+    <p>Listen to the sound and identify the animal</p>
 
-    <p id="equationMsg"></p>
+    <button onclick="playSound()">▶ Play Sound</button>
+
+    <input type="text" id="animalInput" placeholder="Enter animal name">
+    <button onclick="checkAnimal()">Submit</button>
+
+    <p id="animalMsg"></p>
+
+    <audio id="animalAudio"></audio>
 </div>
 
 <script src="script.js"></script>

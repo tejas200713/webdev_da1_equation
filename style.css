@@ -1,31 +1,34 @@
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300..800&display=swap');
+
 * {
     box-sizing: border-box;
     font-family: "Open Sans", sans-serif;
 }
 
 body {
-    background-image: url(background1.jpg);
-    background-size:cover;
+    margin: 0;
     min-height: 100vh;
+    background: url("background1.jpg") center/cover no-repeat;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
+/* Login Box */
 .login-box {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(255,255,255,0.15);
     width: 500px;
     padding: 30px 25px;
     border-radius: 15px;
-    border:2px solid rgba(255, 255, 255,0.3);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    border: 2px solid rgba(255,255,255,0.3);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
     text-align: center;
+    backdrop-filter: blur(12px);
 }
 
 .login-box h2 {
-    font-size:40px;
-    color:rgb(13, 39, 109);
+    font-size: 40px;
+    color: rgb(13,39,109);
     margin-bottom: 25px;
 }
 
@@ -34,14 +37,14 @@ body {
     padding: 12px;
     margin-bottom: 15px;
     border-radius: 6px;
-    border: 1px solid #ccc;
+    border: none;
     font-size: 15px;
 }
 
 .captcha-box {
     display: flex;
     justify-content: center;
-    margin: 10px 0 15px 0;
+    margin: 10px 0 15px;
 }
 
 .captcha-box img {
@@ -60,7 +63,6 @@ body {
     border-radius: 6px;
     font-size: 16px;
     cursor: pointer;
-    margin-top: 10px;
 }
 
 .login-box button:hover {
@@ -69,39 +71,52 @@ body {
 
 #message {
     margin-top: 15px;
-    font-size: 15px;
     font-weight: 500;
 }
 
-.success {
-    color: green;
-}
+.success { color: lightgreen; }
+.error { color: red; }
 
-.error {
-    color: red;
-}
+/* Animal Dialog */
 .dialog {
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-
     background: rgba(255,255,255,0.15);
     backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-
     padding: 30px;
     width: 360px;
     border-radius: 16px;
     text-align: center;
-
-    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
     border: 1px solid rgba(255,255,255,0.3);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
     color: #fff;
     z-index: 10;
 }
 
+.dialog button {
+    margin: 10px 0;
+    width: 100%;
+}
+button{
+    width: 100%;
+    padding: 12px;
+    background: #0c2e5b;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+#animalInput{
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: none;
+    font-size: 15px;
+}
 .hidden {
     display: none;
 }
-

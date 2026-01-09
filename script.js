@@ -1,27 +1,13 @@
 /* ---------- USER DATABASE ---------- */
 const users = {
-    "tejasai@gmail.com": {
-        password: "12345",
-        email: "tejasai@gmail.com"
-    },
-    "user@test.com": {
-        password: "test123",
-        email: "user@test.com"
-    }
+    "tejasai.pcs@gmail.com": { password: "12345", email: "tejasai.pcs@gmail.com" },
+    "user@test.com": { password: "test123", email: "user@test.com" }
 };
 
 /* ---------- CAPTCHA DATABASE ---------- */
 const captchaValues = {
-    1: "AB3D",
-    2: "9XK2",
-    3: "LM45",
-    4: "PQR8",
-    5: "7HGF",
-    6: "Z9Y3",
-    7: "K8M2",
-    8: "WX45",
-    9: "J7L9",
-    10: "T3Q8"
+    1: "AB3D", 2: "9XK2", 3: "LM45", 4: "PQR8", 5: "7HGF",
+    6: "Z9Y3", 7: "K8M2", 8: "WX45", 9: "J7L9", 10: "T3Q8"
 };
 
 let attempts = 0;
@@ -33,94 +19,85 @@ function loadCaptcha() {
     currentCaptcha = num;
     document.getElementById("captchaImage").src = `captcha/${num}.jpg`;
 }
-
 loadCaptcha();
 
-/* ---------- LOGIN FUNCTION ---------- */
+/* ---------- LOGIN ---------- */
 function login() {
     const username = document.getElementById("username").value;
     const password = document.getElementById("password").value;
     const captchaInput = document.getElementById("captchaInput").value;
-    const message = document.getElementById("message");
+    const msg = document.getElementById("message");
 
-    message.className = "error";
+    msg.className = "error";
 
     if (!users[username]) {
-        message.textContent = "Invalid email ID";
+        msg.textContent = "Invalid email ID";
         return;
     }
 
-    if (users[username].password !== password) {
+    if (users[username].password !== password ||
+        captchaValues[currentCaptcha] !== captchaInput) {
         failed(username);
         return;
     }
 
-    if (captchaValues[currentCaptcha] !== captchaInput) {
-        failed(username);
-        return;
-    }
-
-    message.className = "success";
-    message.textContent = "Login Successful";
-    showEquationDialog();
+    msg.className = "success";
+    msg.textContent = "Login Successful";
+    showAnimalDialog();
 }
 
-/* ---------- FAILED ATTEMPTS HANDLER ---------- */
+/* ---------- FAILED ATTEMPTS ---------- */
 function failed(email) {
     attempts++;
     loadCaptcha();
 
     if (attempts >= 3) {
-        const body = encodeURIComponent(
-            "Alert: Multiple failed login attempts detected."
-        );
         window.location.href =
-            `mailto:${email}?subject=Security Alert&body=${body}`;
+            `mailto:${email}?subject=Security Alert&body=Multiple failed login attempts detected`;
     }
 
     document.getElementById("message").textContent =
         `Invalid credentials or CAPTCHA. Attempts left: ${3 - attempts}`;
 }
-let correctDecimal = 0;
 
-/* Call this after login success */
-function showEquationDialog() {
+/* ---------- ANIMAL SOUND VERIFICATION ---------- */
+const animalSounds = {
+    dog: "sounds/dog.mp3",
+    cat: "sounds/cat.mp3",
+    cow: "sounds/cow.mp3",
+    lion: "sounds/lion.mp3",
+    bird: "sounds/bird.mp3"
+};
+
+let currentAnimal = "";
+
+function showAnimalDialog() {
     document.querySelector(".login-box").style.display = "none";
-    document.getElementById("equationDialog").classList.remove("hidden");
-
-    generateEquation();
+    document.getElementById("animalDialog").classList.remove("hidden");
+    generateAnimal();
 }
 
-/* Generate equation */
-function generateEquation() {
-    const a = Math.floor(Math.random() * 10) + 1;
-    const b = Math.floor(Math.random() * 10) + 1;
-
-    correctDecimal = a + b;  // simple equation
-
-    document.getElementById("equationText").textContent =
-        `${a} + ${b} = ? (Enter answer in binary)`;
+function generateAnimal() {
+    const animals = Object.keys(animalSounds);
+    currentAnimal = animals[Math.floor(Math.random() * animals.length)];
+    document.getElementById("animalAudio").src = animalSounds[currentAnimal];
 }
 
-/* Check binary answer */
-function checkEquation() {
-    const userBinary = document.getElementById("binaryAnswer").value.trim();
-    const message = document.getElementById("equationMsg");
+function playSound() {
+    document.getElementById("animalAudio").play();
+}
 
-    // Convert binary → decimal
-    const userDecimal = parseInt(userBinary, 2);
-
-    if (isNaN(userDecimal)) {
-        message.textContent = "Invalid binary number ";
-        return;
-    }
-
-    if (userDecimal === correctDecimal) {
-        message.textContent = "Access Granted ";
-        message.style.color = "lightgreen";
+function checkAnimal() {
+    const userInput = document.getElementById("animalInput").value
+        .trim().toLowerCase();
+    const msg = document.getElementById("animalMsg");
+    if (userInput === currentAnimal) {
+        msg.textContent = "Verification Successful ✅";
+        msg.style.color = "lightgreen";
+        audio.pause();
     } else {
-        message.textContent = "Wrong answer Try again";
-        message.style.color = "red";
+        msg.textContent = "Wrong answer ❌ Try again";
+        msg.style.color = "red";
     }
-}
 
+}
